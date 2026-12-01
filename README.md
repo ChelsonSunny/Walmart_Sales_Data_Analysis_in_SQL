@@ -163,7 +163,7 @@ CREATE TABLE IF NOT EXISTS sales(
     product_line VARCHAR(100) NOT NULL,
     unit_price DECIMAL(10,2) NOT NULL,
     quantity INT NOT NULL,
-    tax_pct FLOAT(6,4) NOT NULL,
+    VAT FLOAT(6,4) NOT NULL,
     total DECIMAL(12, 4) NOT NULL,
     date DATETIME NOT NULL,
     time TIME NOT NULL,
