@@ -2,9 +2,7 @@
 
 ## About
 
-This project aims to explore the Walmart Sales data to understand top performing branches and products, sales trend of of different products, customer behaviour. The aims is to study how sales strategies can be improved and optimized. The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition](https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting).
-
-"In this recruiting competition, job-seekers are provided with historical sales data for 45 Walmart stores located in different regions. Each store contains many departments, and participants must project the sales for each department in each store. To add to the challenge, selected holiday markdown events are included in the dataset. These markdowns are known to affect sales, but it is challenging to predict which departments are affected and the extent of the impact." [source](https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting)
+This project aims to explore the Walmart Sales data to understand top performing branches and products, sales trends of different products, and customer behaviour. The aim is to study how sales strategies can be improved and optimized. The dataset is the [Kaggle Supermarket Sales dataset](https://www.kaggle.com/datasets/aungpyaeap/supermarket-sales), used here as Walmart-style retail transaction data.
 
 ## Purposes Of The Project
 
@@ -12,7 +10,7 @@ The major aim of this project is to gain insight into the sales data of Walmart 
 
 ## About Data
 
-The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition](https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting). This dataset contains sales transactions from a three different branches of Walmart, respectively located in Mandalay, Yangon and Naypyitaw. The data contains 17 columns and 1000 rows:
+The dataset was obtained from the [Kaggle Supermarket Sales dataset](https://www.kaggle.com/datasets/aungpyaeap/supermarket-sales). It contains sales transactions from three different branches, respectively located in Mandalay, Yangon and Naypyitaw. The data contains 17 columns and 1000 rows:
 
 | Column                  | Description                             | Data Type      |
 | :---------------------- | :-------------------------------------- | :------------- |
@@ -21,14 +19,14 @@ The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition]
 | city                    | The location of the branch              | VARCHAR(30)    |
 | customer_type           | The type of the customer                | VARCHAR(30)    |
 | gender                  | Gender of the customer making purchase  | VARCHAR(10)    |
-| product_line            | Product line of the product solf        | VARCHAR(100)   |
+| product_line            | Product line of the product sold        | VARCHAR(100)   |
 | unit_price              | The price of each product               | DECIMAL(10, 2) |
 | quantity                | The amount of the product sold          | INT            |
-| VAT                 | The amount of tax on the purchase       | FLOAT(6, 4)    |
+| VAT                     | The amount of tax on the purchase       | FLOAT(6, 4)    |
 | total                   | The total cost of the purchase          | DECIMAL(10, 2) |
 | date                    | The date on which the purchase was made | DATE           |
 | time                    | The time at which the purchase was made | TIMESTAMP      |
-| payment_method                 | The total amount paid                   | DECIMAL(10, 2) |
+| payment_method          | The payment method used                 | VARCHAR(15)    |
 | cogs                    | Cost Of Goods sold                      | DECIMAL(10, 2) |
 | gross_margin_percentage | Gross margin percentage                 | FLOAT(11, 9)   |
 | gross_income            | Gross Income                            | DECIMAL(10, 2) |
@@ -42,7 +40,7 @@ The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition]
 
 2. Sales Analysis
 
-> This analysis aims to answer the question of the sales trends of product. The result of this can help use measure the effectiveness of each sales strategy the business applies and what modificatoins are needed to gain more sales.
+> This analysis aims to answer the question of the sales trends of product. The result of this can help us measure the effectiveness of each sales strategy the business applies and what modifications are needed to gain more sales.
 
 3. Customer Analysis
 
@@ -56,17 +54,17 @@ The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition]
 > 2. Create table and insert the data.
 > 3. Select columns with null values in them. There are no null values in our database as in creating the tables, we set **NOT NULL** for each field, hence null values are filtered out.
 
-2. **Feature Engineering:** This will help use generate some new columns from existing ones.
+2. **Feature Engineering:** This will help us generate some new columns from existing ones.
 
 > 1. Add a new column named `time_of_day` to give insight of sales in the Morning, Afternoon and Evening. This will help answer the question on which part of the day most sales are made.
 
-> 2. Add a new column named `day_name` that contains the extracted days of the week on which the given transaction took place (Mon, Tue, Wed, Thur, Fri). This will help answer the question on which week of the day each branch is busiest.
+> 2. Add a new column named `day_name` that contains the extracted days of the week on which the given transaction took place (Mon, Tue, Wed, Thur, Fri). This will help answer the question on which day of the week each branch is busiest.
 
 > 3. Add a new column named `month_name` that contains the extracted months of the year on which the given transaction took place (Jan, Feb, Mar). Help determine which month of the year has the most sales and profit.
 
-2. **Exploratory Data Analysis (EDA):** Exploratory data analysis is done to answer the listed questions and aims of this project.
+3. **Exploratory Data Analysis (EDA):** Exploratory data analysis is done to answer the listed questions and aims of this project.
 
-3. **Conclusion:**
+4. **Conclusion:** see [Key Insights](#key-insights) below.
 
 ## Business Questions To Answer
 
@@ -83,11 +81,11 @@ The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition]
 4. What is the total revenue by month?
 5. What month had the largest COGS?
 6. What product line had the largest revenue?
-5. What is the city with the largest revenue?
-6. What product line had the largest VAT?
-7. Fetch each product line and add a column to those product line showing "Good", "Bad". Good if its greater than average sales
-8. Which branch sold more products than average product sold?
-9. What is the most common product line by gender?
+7. What is the city with the largest revenue?
+8. What product line had the largest VAT?
+9. Fetch each product line and add a column to those product line showing "Good", "Bad". Good if its greater than average sales
+10. Which branch sold more products than average product sold?
+11. What is the most common product line by gender?
 12. What is the average rating of each product line?
 
 ### Sales
@@ -111,36 +109,41 @@ The dataset was obtained from the [Kaggle Walmart Sales Forecasting Competition]
 10. Which day of the week has the best average ratings per branch?
 
 
+## Key Insights
+
+Results from running [sql/02_exploratory_analysis.sql](sql/02_exploratory_analysis.sql) on the 1,000 transactions (January to March 2019, total revenue about \$322,967):
+
+- **Branch C (Naypyitaw) is the top branch** with \$110,569 in revenue, about 4% ahead of Branches A and B (each about \$106,200).
+- **Food and beverages earns the most revenue** (\$56,145), while **Electronic accessories sells the most units** (971). Health and beauty is last on both (854 units, \$49,194), which makes it the product line to improve.
+- **January was the strongest month** (\$116,292), and **February the weakest** (\$97,219), a drop of about 16%.
+- **Evening is the busiest time of day**: 432 of 1,000 sales and \$138,371 in revenue. Mornings bring in less than half of that (\$61,799), so staffing and promotions can follow this pattern.
+- **Saturday is the busiest day** (164 sales) and **Monday the quietest** (125), but Monday has the best average rating (7.15 out of 10).
+- **Members spend slightly more than normal customers** (\$327.79 vs \$318.12 per purchase on average), so growing the membership programme is a small but real lever.
+- **Payment methods are evenly split**: Ewallet 345, Cash 344, Credit card 311.
+- **Health and beauty is bought mostly by men** (88 vs 64 purchases), while women lead in Fashion accessories (96 vs 82).
+
 ## Revenue And Profit Calculations
 
-$ COGS = unitsPrice * quantity $
+```text
+COGS          = unit_price * quantity
+VAT           = 5% * COGS
+total         = COGS + VAT            (what the customer is billed)
+gross_income  = total - COGS          (equal to VAT)
+gross_margin  = gross_income / total
+```
 
-$ VAT = 5\% * COGS $
+VAT is added to COGS, and that total is what is billed to the customer. **Gross margin** is gross income expressed as a percentage of total revenue.
 
-$VAT$ is added to the $COGS$ and this is what is billed to the customer.
+**Example with the first row in the data:**
 
-$ total(gross_sales) = VAT + COGS $
-
-$ grossProfit(grossIncome) = total(gross_sales) - COGS $
-
-**Gross Margin** is gross profit expressed in percentage of the total(gross profit/revenue)
-
-$ \text{Gross Margin} = \frac{\text{gross income}}{\text{total revenue}} $
-
-<u>**Example with the first row in our DB:**</u>
-
-**Data given:**
-
-- $ \text{Unite Price} = 45.79 $
-- $ \text{Quantity} = 7 $
-
-$ COGS = 45.79 * 7 = 320.53 $
-
-$ \text{VAT} = 5\% * COGS\\= 5\%  320.53 = 16.0265 $
-
-$ total = VAT + COGS\\= 16.0265 + 320.53 = $336.5565$
-
-$ \text{Gross Margin Percentage} = \frac{\text{gross income}}{\text{total revenue}}\\=\frac{16.0265}{336.5565} = 0.047619\\\approx 4.7619\% $
+```text
+unit_price    = 74.69
+quantity      = 7
+COGS          = 74.69 * 7            = 522.83
+VAT           = 5% * 522.83          = 26.1415
+total         = 522.83 + 26.1415     = 548.9715
+gross_margin  = 26.1415 / 548.9715   ≈ 4.7619%
+```
 
 ## Code
 
