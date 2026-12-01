@@ -1,7 +1,7 @@
 -- Display main table
 
 SELECT *
-FROM walmartsalesdata
+FROM walmartsalesdata;
 
 -- ---------------------------------------------------------------------------
 -- ---------------------------------------------------------------------------
@@ -29,7 +29,7 @@ UPDATE walmartsalesdata
 	SET time_of_day = (
 		CASE WHEN Time BETWEEN '00:00:00' AND '12:00:00' THEN 'Morning'
 			 WHEN Time BETWEEN "12:01:00" AND "16:00:00" THEN "Afternoon"
-			 ELSE 'Evening' END )
+			 ELSE 'Evening' END );
 
 -- ----------------------------------------------------------------------------------------
 
@@ -37,14 +37,14 @@ UPDATE walmartsalesdata
 
 SELECT Date,
 	DAYNAME(Date)
-FROM walmartsalesdata
+FROM walmartsalesdata;
 
 -- Adding the column named Day_of_the week
 ALTER TABLE walmartsalesdata ADD COLUMN Day_of_the_Week VARCHAR(10);
     
 -- Updating the column name
 UPDATE walmartsalesdata
-	SET Day_of_the_Week = DAYNAME(Date)
+	SET Day_of_the_Week = DAYNAME(Date);
 
 -- ----------------------------------------------------------------------------------------
 
@@ -52,14 +52,14 @@ UPDATE walmartsalesdata
 
 SELECT Date,
 	MONTHNAME(Date)
-FROM walmartsalesdata
+FROM walmartsalesdata;
 
 -- Adding the column named Month
 ALTER TABLE walmartsalesdata ADD COLUMN Month VARCHAR(20);
     
 -- Updating the column name 
 UPDATE walmartsalesdata
-	SET Month = MONTHNAME(Date)
+	SET Month = MONTHNAME(Date);
     
     
 -- ------------------------------Exploratory Data Analysis - Business Questions
@@ -67,12 +67,12 @@ UPDATE walmartsalesdata
 -- How many unique cities does the data have?
 
 SELECT DISTINCT(City)
-FROM walmartsalesdata
+FROM walmartsalesdata;
 
 -- In which city is which branch?
 
 SELECT DISTINCT(City), branch
-FROM walmartsalesdata  
+FROM walmartsalesdata;
 
 
 
@@ -80,14 +80,14 @@ FROM walmartsalesdata
 -- How many unique products does the data have?
 
 SELECT DISTINCT(Product_line)
-FROM walmartsalesdata
+FROM walmartsalesdata;
 
 -- What is most common payment method?
 Product_line
 SELECT COUNT(payment) as cnt, payment
 FROM walmartsalesdata
 GROUP BY payment 
-ORDER BY cnt DESC LIMIT 1
+ORDER BY cnt DESC LIMIT 1;
 
 
 -- What is the most selling product?
@@ -95,14 +95,14 @@ ORDER BY cnt DESC LIMIT 1
 SELECT COUNT(Product_line) as cnt, Product_line
 FROM walmartsalesdata
 GROUP BY Product_line 
-ORDER BY cnt DESC 
+ORDER BY cnt DESC ;
 
 -- What is the total revenue by month?
 
 SELECT Month, SUM(Total) as Total_amount
 FROM walmartsalesdata
 GROUP BY Month
-ORDER BY Total_amount DESC 
+ORDER BY Total_amount DESC ;
 
 -- What months had the largest COGS?
 
@@ -110,7 +110,7 @@ SELECT Month,
 	   SUM(cogs) as Cost_of_Goods_Sold
 FROM walmartsalesdata
 GROUP BY Month
-ORDER BY Cost_of_Goods_Sold DESC
+ORDER BY Cost_of_Goods_Sold DESC;
 
 -- Which product line had the largest revenue?
 
@@ -118,7 +118,7 @@ SELECT Product_Line,
 	   SUM(Total) as Total_Revenue
 FROM walmartsalesdata
 GROUP BY Product_line
-ORDER BY Total_Revenue DESC LIMIT 1
+ORDER BY Total_Revenue DESC LIMIT 1;
 
 -- What is the city with the largest revenue?
 
@@ -127,7 +127,7 @@ SELECT City,
 	   SUM(Total) as Total_Revenue
 FROM walmartsalesdata
 GROUP BY City,Branch
-ORDER BY Total_Revenue DESC 
+ORDER BY Total_Revenue DESC;
 
 
 -- What product line had the largest VAT?
@@ -145,7 +145,7 @@ SELECT Branch,
 	   SUM(Total) as Total_Revenue
 FROM walmartsalesData
 GROUP BY Branch
-HAVING SUM(Total) > (SELECT AVG(quantity) FROM walmartsalesdata)
+HAVING SUM(Total) > (SELECT AVG(quantity) FROM walmartsalesdata);
 
 -- What is the most common product line by gender?
 
@@ -154,7 +154,7 @@ SELECT Gender,
         COUNT(Gender) AS cnt
 FROM walmartsalesdata
 GROUP BY Gender, Product_Line
-ORDER BY cnt DESC
+ORDER BY cnt DESC;
 
 -- What is the average rating of each product line?
 
@@ -162,7 +162,7 @@ SELECT Product_Line,
 	   ROUND(AVG(Rating),2)AS Rating
 FROM walmartsalesdata
 GROUP BY Product_Line
-ORDER BY Rating DESC
+ORDER BY Rating DESC;
 
 -- SALES QUESTIONS
 
@@ -173,14 +173,14 @@ SELECT time_of_day,
 FROM walmartsalesdata
 WHERE Day_of_the_Week = "Sunday"
 GROUP BY time_of_day
-ORDER BY total_number_of_sales DESC
+ORDER BY total_number_of_sales DESC;
 
 -- Which of the customer types brings the most revenue?
 
 SELECT Customer_type,
 	   ROUND(SUM(Total), 2) as Total_Amount
 FROM walmartsalesdata
-GROUP BY Customer_type 
+GROUP BY Customer_type;
 
 -- Which city has the largest tax percent/ VAT (**Value Added Tax**)?
 
@@ -200,4 +200,73 @@ GROUP BY Customer_type
 ORDER BY VAT DESC; 
 
 
--- CUSTOMER QUESTION
+-- CUSTOMER QUESTION----------------------
+
+-- How many unique customer types does the data have?
+
+SELECT DISTINCT(Customer_type)
+FROM walmartsalesdata;
+
+-- How many unique payment methods does the data have?
+
+SELECT DISTINCT(Payment)
+FROM walmartsalesdata;
+
+-- Which customer type buys the most?
+
+SELECT Customer_type,
+	   COUNT(*) AS Total_cnt
+FROM walmartsalesdata
+GROUP BY Customer_type
+ORDER BY Total_cnt DESC;
+
+-- What is the gender of most of the customers?
+
+SELECT Gender,
+	   COUNT(*) AS Total_cnt
+FROM walmartsalesdata
+GROUP BY Gender
+ORDER BY Total_cnt DESC;
+
+-- What is the gender distribution per branch?
+
+SELECT Gender,
+	   COUNT(*) AS Total_cnt
+FROM walmartsalesdata
+WHERE Branch = "C"
+GROUP BY Gender
+ORDER BY Total_cnt DESC;
+
+
+-- Which time of the day do customers give most ratings?
+
+SELECT time_of_day,
+	   AVG(rating) as Avg_rating
+FROM walmartsalesdata
+GROUP BY time_of_day;
+
+-- Which time of the day do customers give most ratings per branch?
+
+SELECT time_of_day,
+	   AVG(rating) as Avg_rating
+FROM walmartsalesdata
+WHERE Branch = "B"
+GROUP BY time_of_day;
+
+
+-- Which day of the week has the best Average ratings?
+
+SELECT Day_of_the_Week,
+	   AVG(rating) as Avg_rating
+FROM walmartsalesdata
+GROUP BY Day_of_the_Week
+ORDER BY Avg_rating DESC;
+
+-- Which day of the week has the best average ratings per branch?
+
+SELECT Day_of_the_Week,
+	   AVG(rating) as Avg_rating
+FROM walmartsalesdata
+WHERE Branch = "C"
+GROUP BY Day_of_the_Week
+ORDER BY Avg_rating DESC;
